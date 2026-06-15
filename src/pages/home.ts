@@ -10,6 +10,7 @@ export class PageHome extends Page {
 	render() {
 		return html`
 			<h1>Welcome to the Home Page</h1>
+			<route-link href="/login">Go to Login</route-link>
 		`;
 	}
 }

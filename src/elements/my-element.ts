@@ -1,6 +1,7 @@
-import {LitElement, css, html } from 'lit'
+import {css, html } from 'lit'
 import {customElement, property } from 'lit/decorators.js'
 
+import { Element } from '@/elements/element'
 import litLogo from '@/assets/lit.svg'
 import viteLogo from '@/assets/vite.svg'
 import heroImg from '@/assets/hero.png'
@@ -14,7 +15,7 @@ export const MY_ELEMENT_TAG = 'my-element'
  * @csspart button - The button
  */
 @customElement(MY_ELEMENT_TAG)
-export class MyElement extends LitElement {
+export class MyElement extends Element {
 	/**
 	 * The number of times the button has been clicked.
 	 */
