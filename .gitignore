@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Test
+coverage/
+.vitest-attachments/
+**/__screenshots__/
