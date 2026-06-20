@@ -1,6 +1,6 @@
-import {page, Page} from '@/pages/page';
+import { page, Page } from '@/pages/page';
 
-import {html} from 'lit/static-html.js';
+import { html } from 'lit/static-html.js';
 
 export const PAGE_HOME_TAG = 'page-home';
 

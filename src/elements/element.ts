@@ -1,4 +1,4 @@
-import {LitElement} from 'lit';
+import { LitElement } from 'lit';
 
 export abstract class Element extends LitElement {
     connected(): void {}

@@ -1,7 +1,7 @@
-import {css, html} from 'lit';
-import {customElement, property} from 'lit/decorators.js';
+import { css, html } from 'lit';
+import { customElement, property } from 'lit/decorators.js';
 
-import {Element} from '@/elements/element';
+import { Element } from '@/elements/element';
 import litLogo from '@/assets/lit.svg';
 import viteLogo from '@/assets/vite.svg';
 import heroImg from '@/assets/hero.png';
@@ -19,20 +19,14 @@ export class MyElement extends Element {
     /**
      * The number of times the button has been clicked.
      */
-    @property({type: Number})
+    @property({ type: Number })
     count = 0;
 
     render() {
         return html`
             <section id="center">
                 <div class="hero">
-                    <img
-                        src=${heroImg}
-                        class="base"
-                        width="170"
-                        height="179"
-                        alt=""
-                    />
+                    <img src=${heroImg} class="base" width="170" height="179" alt="" />
                     <img src=${litLogo} class="framework" alt="Lit logo" />
                     <img src=${viteLogo} class="vite" alt="Vite logo" />
                 </div>
@@ -43,12 +37,7 @@ export class MyElement extends Element {
                         <code>HMR</code>
                     </p>
                 </div>
-                <button
-                    type="button"
-                    class="counter"
-                    @click=${this._onClick}
-                    part="button"
-                >
+                <button type="button" class="counter" @click=${this._onClick} part="button">
                     Count is ${this.count}
                 </button>
             </section>
@@ -71,11 +60,7 @@ export class MyElement extends Element {
                         </li>
                         <li>
                             <a href="https://lit.dev/" target="_blank">
-                                <img
-                                    class="button-icon"
-                                    src=${litLogo}
-                                    alt=""
-                                />
+                                <img class="button-icon" src=${litLogo} alt="" />
                                 Learn more
                             </a>
                         </li>
@@ -89,15 +74,8 @@ export class MyElement extends Element {
                     <p>Join the Vite community</p>
                     <ul>
                         <li>
-                            <a
-                                href="https://github.com/vitejs/vite"
-                                target="_blank"
-                            >
-                                <svg
-                                    class="button-icon"
-                                    role="presentation"
-                                    aria-hidden="true"
-                                >
+                            <a href="https://github.com/vitejs/vite" target="_blank">
+                                <svg class="button-icon" role="presentation" aria-hidden="true">
                                     <use href="/icons.svg#github-icon"></use>
                                 </svg>
                                 GitHub
@@ -105,11 +83,7 @@ export class MyElement extends Element {
                         </li>
                         <li>
                             <a href="https://chat.vite.dev/" target="_blank">
-                                <svg
-                                    class="button-icon"
-                                    role="presentation"
-                                    aria-hidden="true"
-                                >
+                                <svg class="button-icon" role="presentation" aria-hidden="true">
                                     <use href="/icons.svg#discord-icon"></use>
                                 </svg>
                                 Discord
@@ -117,26 +91,15 @@ export class MyElement extends Element {
                         </li>
                         <li>
                             <a href="https://x.com/vite_js" target="_blank">
-                                <svg
-                                    class="button-icon"
-                                    role="presentation"
-                                    aria-hidden="true"
-                                >
+                                <svg class="button-icon" role="presentation" aria-hidden="true">
                                     <use href="/icons.svg#x-icon"></use>
                                 </svg>
                                 X.com
                             </a>
                         </li>
                         <li>
-                            <a
-                                href="https://bsky.app/profile/vite.dev"
-                                target="_blank"
-                            >
-                                <svg
-                                    class="button-icon"
-                                    role="presentation"
-                                    aria-hidden="true"
-                                >
+                            <a href="https://bsky.app/profile/vite.dev" target="_blank">
+                                <svg class="button-icon" role="presentation" aria-hidden="true">
                                     <use href="/icons.svg#bluesky-icon"></use>
                                 </svg>
                                 Bluesky
@@ -166,9 +129,7 @@ export class MyElement extends Element {
             --accent-bg: rgba(170, 59, 255, 0.1);
             --accent-border: rgba(170, 59, 255, 0.5);
             --social-bg: rgba(244, 243, 236, 0.5);
-            --shadow:
-                rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
-                rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+            --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
             --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
             --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -200,9 +161,7 @@ export class MyElement extends Element {
                 --accent-bg: rgba(192, 132, 252, 0.15);
                 --accent-border: rgba(192, 132, 252, 0.5);
                 --social-bg: rgba(47, 48, 58, 0.5);
-                --shadow:
-                    rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
-                    rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+                --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
             }
 
             #social .button-icon {
@@ -297,8 +256,7 @@ export class MyElement extends Element {
             z-index: 1;
             top: 34px;
             height: 28px;
-            transform: perspective(2000px) rotateZ(300deg) rotateX(44deg)
-                rotateY(39deg) scale(1.4);
+            transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
         }
 
         .hero .vite {
@@ -307,8 +265,7 @@ export class MyElement extends Element {
             height: 26px;
             width: auto;
             color: var(--vite-logo);
-            transform: perspective(2000px) rotateZ(300deg) rotateX(40deg)
-                rotateY(39deg) scale(0.8);
+            transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
         }
 
         #center {

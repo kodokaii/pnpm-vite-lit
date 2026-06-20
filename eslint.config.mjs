@@ -1,30 +1,23 @@
+import { defineConfig } from 'eslint/config';
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
+import lit from 'eslint-plugin-lit';
 
-export default tseslint.config(
+export default defineConfig([
     js.configs.recommended,
     ...tseslint.configs.recommended,
     {
-        languageOptions: {
-            ecmaVersion: 2020,
-            sourceType: 'module',
-            globals: {window: true, document: true},
-        },
+        plugins: { lit },
+        rules: { ...lit.configs.recommended.rules },
+    },
+    {
+        files: ['src/pages/page.ts'],
         rules: {
-            'no-prototype-builtins': 'off',
-            '@typescript-eslint/no-explicit-any': 'error',
-            '@typescript-eslint/no-unused-vars': [
-                'warn',
-                {argsIgnorePattern: '^_'},
-            ],
-            '@typescript-eslint/ban-types': 'off',
-            '@typescript-eslint/explicit-function-return-type': 'off',
-            '@typescript-eslint/explicit-module-boundary-types': 'off',
-            '@typescript-eslint/no-empty-function': 'off',
-            '@typescript-eslint/no-non-null-assertion': 'off',
+            'lit/binding-positions': 'off',
+            'lit/no-invalid-html': 'off',
         },
     },
     {
         ignores: ['node_modules/**', 'docs/**', 'dist/**'],
-    }
-);
+    },
+]);

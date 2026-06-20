@@ -1,19 +1,19 @@
-import {html} from 'lit';
-import {customElement, property} from 'lit/decorators.js';
+import { html } from 'lit';
+import { customElement, property } from 'lit/decorators.js';
 
-import {routerContext, PageRouter} from '@/routes/router.ts';
-import {consume} from '@lit/context';
+import { routerContext, PageRouter } from '@/routes/router.ts';
+import { consume } from '@lit/context';
 
-import {Element} from '@/elements/element';
+import { Element } from '@/elements/element';
 
 export const ROUTE_LINK_TAG = 'route-link';
 
 @customElement(ROUTE_LINK_TAG)
 export class RouteLink extends Element {
-    @consume({context: routerContext})
+    @consume({ context: routerContext })
     router!: PageRouter;
 
-    @property({type: String})
+    @property({ type: String })
     href: string = '';
 
     render() {

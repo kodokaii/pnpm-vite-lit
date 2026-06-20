@@ -1,7 +1,6 @@
 export default {
-    trailingComma: 'es5',
     tabWidth: 4,
     singleQuote: true,
-    bracketSpacing: false,
+    printWidth: 100,
     arrowParens: 'always',
 };

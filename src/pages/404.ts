@@ -1,6 +1,6 @@
-import {html} from 'lit';
+import { html } from 'lit';
 
-import {Page, page} from '@/pages/page';
+import { Page, page } from '@/pages/page';
 
 export const PAGE_404_TAG = 'page-404';
 
