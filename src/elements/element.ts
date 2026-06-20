@@ -1,20 +1,17 @@
-import { LitElement } from "lit";
-
+import {LitElement} from 'lit';
 
 export abstract class Element extends LitElement {
-	connected(): void {
-	}
+    connected(): void {}
 
-	disconnected(): void {
-	}
+    disconnected(): void {}
 
-	connectedCallback(): void {
-		super.connectedCallback();
-		this.connected();
-	}
+    connectedCallback(): void {
+        super.connectedCallback();
+        this.connected();
+    }
 
-	disconnectedCallback(): void {
-		super.disconnectedCallback();
-		this.disconnected();
-	}
+    disconnectedCallback(): void {
+        super.disconnectedCallback();
+        this.disconnected();
+    }
 }
