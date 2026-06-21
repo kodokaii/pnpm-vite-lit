@@ -1,29 +1,30 @@
 import { createContext, provide } from '@lit/context';
 import { property } from 'lit/decorators.js';
-
-import { element, Element } from '@/elements/element';
-import { Page } from '@/pages/page';
-import { routes } from '@/routes/routes.ts';
 import { html } from 'lit/static-html.js';
+
+import { element, BaseElement } from '@/elements/base-element';
+import { BasePage } from '@/pages/page';
+import { routes } from '@/routes/routes.ts';
+import { warn } from '@/utils/log.ts';
 
 export type Route = {
     path: URLPattern;
-    page: typeof Page;
+    page: typeof BasePage;
 };
 
 type RouteResult = {
     url: URLPatternResult;
-    page: typeof Page;
+    page: typeof BasePage;
 };
 
-export const routerContext = createContext<PageRouter>('router');
+export const routerContext = createContext<RouterPage>('router');
 
-export const PAGE_ROUTER_TAG = 'page-router';
+const ELEMENT_TAG = 'page-router';
 
-@element(PAGE_ROUTER_TAG)
-export class PageRouter extends Element {
+@element(ELEMENT_TAG)
+export class RouterPage extends BaseElement {
     @provide({ context: routerContext })
-    router: PageRouter = this;
+    router: RouterPage = this;
 
     @property({ attribute: false })
     routeResult: RouteResult | null = null;
@@ -63,10 +64,10 @@ export class PageRouter extends Element {
         return null;
     }
 
-    #navigate(url: URL, replace: boolean = false): boolean {
+    #navigate(url: URL, replace: boolean): boolean {
         const routeResult = this.#findRoute(url);
         if (!routeResult) {
-            console.warn(`[${PAGE_ROUTER_TAG}] No route found for url: ${url.href}`);
+            warn(`[${ELEMENT_TAG}] No route found for url: ${url.href}`);
             return false;
         }
 
@@ -88,6 +89,6 @@ export class PageRouter extends Element {
 
 declare global {
     interface HTMLElementTagNameMap {
-        [PAGE_ROUTER_TAG]: PageRouter;
+        [ELEMENT_TAG]: RouterPage;
     }
 }

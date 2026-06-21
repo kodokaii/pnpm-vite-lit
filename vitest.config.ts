@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 
 export default defineConfig({
+    define: {
+        'process.env.NODE_ENV': '"production"',
+    },
     resolve: {
         tsconfigPaths: true,
     },
@@ -9,6 +12,7 @@ export default defineConfig({
         setupFiles: ['vitest.setup.ts'],
         coverage: {
             provider: 'istanbul',
+            exclude: ['src/utils/**'],
         },
         browser: {
             enabled: true,

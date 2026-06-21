@@ -1,17 +1,17 @@
 import { html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
-import { routerContext, PageRouter } from '@/routes/router.ts';
+import { routerContext, RouterPage } from '@/routes/router.ts';
 import { consume } from '@lit/context';
 
-import { Element } from '@/elements/element';
+import { BaseElement } from '@/elements/base-element';
 
-export const ROUTE_LINK_TAG = 'route-link';
+const ELEMENT_TAG = 'route-link';
 
-@customElement(ROUTE_LINK_TAG)
-export class RouteLink extends Element {
+@customElement(ELEMENT_TAG)
+export class RouteLink extends BaseElement {
     @consume({ context: routerContext })
-    router!: PageRouter;
+    router!: RouterPage;
 
     @property({ type: String })
     href: string = '';
@@ -32,6 +32,6 @@ export class RouteLink extends Element {
 
 declare global {
     interface HTMLElementTagNameMap {
-        [ROUTE_LINK_TAG]: RouteLink;
+        [ELEMENT_TAG]: RouteLink;
     }
 }

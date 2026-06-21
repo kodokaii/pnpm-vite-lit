@@ -2,8 +2,9 @@ import { LitElement } from 'lit';
 import { unsafeStatic, type StaticValue } from 'lit/static-html.js';
 import type { Constructor } from 'type-fest';
 
-export abstract class Element extends LitElement {
+export abstract class BaseElement extends LitElement {
     static tag: StaticValue;
+    static tagName: string;
 
     connected(): void {}
 
@@ -20,9 +21,12 @@ export abstract class Element extends LitElement {
     }
 }
 
+export type BaseElementConstructor = typeof BaseElement & Constructor<BaseElement>;
+
 export function element(tag: string) {
-    return function <T extends typeof Element & Constructor<Element>>(constructor: T): void {
+    return function (constructor: BaseElementConstructor) {
         constructor.tag = unsafeStatic(tag);
+        constructor.tagName = tag;
         customElements.define(tag, constructor);
     };
 }

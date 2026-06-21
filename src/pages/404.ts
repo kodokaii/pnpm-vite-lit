@@ -1,12 +1,12 @@
 import { html } from 'lit';
 
-import { Page } from '@/pages/page';
-import { element } from '@/elements/element';
+import { BasePage } from '@/pages/page';
+import { element } from '@/elements/base-element';
 
-export const PAGE_404_TAG = 'page-404';
+const ELEMENT_TAG = 'page-404';
 
-@element(PAGE_404_TAG)
-export class Page404 extends Page {
+@element(ELEMENT_TAG)
+export class Page404 extends BasePage {
     override render() {
         return html` <h1>Page Not Found</h1> `;
     }
@@ -14,6 +14,6 @@ export class Page404 extends Page {
 
 declare global {
     interface HTMLElementTagNameMap {
-        [PAGE_404_TAG]: Page404;
+        [ELEMENT_TAG]: Page404;
     }
 }
