@@ -21,7 +21,7 @@ export abstract class BaseElement extends LitElement {
     }
 }
 
-export type BaseElementConstructor = typeof BaseElement & Constructor<BaseElement>;
+export type BaseElementConstructor<T = BaseElement> = typeof BaseElement & Constructor<T>;
 
 export function element(tag: string) {
     return function (constructor: BaseElementConstructor) {

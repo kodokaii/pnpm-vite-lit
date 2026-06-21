@@ -31,6 +31,10 @@ vi.mock('@/routes/routes.ts', () => {
 
 import { RouterPage } from '../router.ts';
 
+const replaceSpy = vi.spyOn(window.history, 'replaceState');
+const pushSpy = vi.spyOn(window.history, 'pushState');
+const removeSpy = vi.spyOn(window, 'removeEventListener');
+
 async function renderRouter(href: string): Promise<RouterPage> {
     window.history.replaceState({}, '', href);
     const screen = render(html`<${RouterPage.tag}></${RouterPage.tag}>`);
@@ -38,10 +42,6 @@ async function renderRouter(href: string): Promise<RouterPage> {
 }
 
 describe(RouterPage.name, () => {
-    const replaceSpy = vi.spyOn(window.history, 'replaceState');
-    const pushSpy = vi.spyOn(window.history, 'pushState');
-    const removeSpy = vi.spyOn(window, 'removeEventListener');
-
     test('renders fake-home for /', async () => {
         const router = await renderRouter('/');
 

@@ -1,14 +1,14 @@
 import { html } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { property } from 'lit/decorators.js';
 
 import { routerContext, RouterPage } from '@/routes/router.ts';
 import { consume } from '@lit/context';
 
-import { BaseElement } from '@/elements/base-element';
+import { BaseElement, element } from '@/elements/base-element';
 
 const ELEMENT_TAG = 'route-link';
 
-@customElement(ELEMENT_TAG)
+@element(ELEMENT_TAG)
 export class RouteLink extends BaseElement {
     @consume({ context: routerContext })
     router!: RouterPage;
