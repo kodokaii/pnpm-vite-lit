@@ -6,8 +6,9 @@ import { provide } from '@lit/context';
 import { routerContext } from '@/routes/router.ts';
 import { resolveElement, shadowQuery } from '@/utils/test.ts';
 import { RouterPage } from '@/routes/router.ts';
-import { RouteLink } from '../route-link.ts';
 import { BaseElement, element } from '@/elements/base-element.ts';
+
+import { RouteLink } from '../route-link.ts';
 
 const navigateMock = vi.fn();
 

@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { html } from 'lit/static-html.js';
 
 import { resolveElement } from '@/utils/test.ts';
+
 import { PageHome } from '../home.ts';
 
 async function renderPageHome(): Promise<PageHome> {

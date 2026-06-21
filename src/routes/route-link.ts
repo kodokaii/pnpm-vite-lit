@@ -1,10 +1,9 @@
 import { html } from 'lit';
 import { property } from 'lit/decorators.js';
-
-import { routerContext, RouterPage } from '@/routes/router.ts';
 import { consume } from '@lit/context';
 
 import { BaseElement, element } from '@/elements/base-element';
+import { routerContext, RouterPage } from '@/routes/router.ts';
 
 const ELEMENT_TAG = 'route-link';
 

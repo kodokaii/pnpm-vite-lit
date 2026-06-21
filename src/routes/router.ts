@@ -2,7 +2,7 @@ import { createContext, provide } from '@lit/context';
 import { property } from 'lit/decorators.js';
 import { html } from 'lit/static-html.js';
 
-import { element, BaseElement } from '@/elements/base-element';
+import { BaseElement, element } from '@/elements/base-element';
 import { BasePage } from '@/pages/page';
 import { routes } from '@/routes/routes.ts';
 import { warn } from '@/utils/log.ts';
