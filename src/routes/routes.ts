@@ -1,4 +1,4 @@
-import type { Route, SpecificRoute } from '@/routes/router.ts';
+import type { Route } from '@/routes/router.ts';
 
 import { PageHome } from '@/pages/home.ts';
 import { PageLogin } from '@/pages/login.ts';
@@ -13,8 +13,8 @@ export const routes: Route[] = [
         path: new URLPattern({ pathname: '/login' }),
         page: PageLogin,
     },
+    {
+        path: new URLPattern({}),
+        page: Page404,
+    },
 ];
-
-export const specificRoutes: SpecificRoute = {
-    notFound: Page404,
-};

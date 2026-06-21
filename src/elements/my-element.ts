@@ -1,7 +1,7 @@
 import { css, html } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { property } from 'lit/decorators.js';
 
-import { Element } from '@/elements/element';
+import { element, Element } from '@/elements/element';
 import litLogo from '@/assets/lit.svg';
 import viteLogo from '@/assets/vite.svg';
 import heroImg from '@/assets/hero.png';
@@ -14,7 +14,7 @@ export const MY_ELEMENT_TAG = 'my-element';
  * @slot - This element has a slot
  * @csspart button - The button
  */
-@customElement(MY_ELEMENT_TAG)
+@element(MY_ELEMENT_TAG)
 export class MyElement extends Element {
     /**
      * The number of times the button has been clicked.
@@ -22,7 +22,7 @@ export class MyElement extends Element {
     @property({ type: Number })
     count = 0;
 
-    render() {
+    override render() {
         return html`
             <section id="center">
                 <div class="hero">

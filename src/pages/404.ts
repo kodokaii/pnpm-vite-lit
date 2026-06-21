@@ -1,12 +1,13 @@
 import { html } from 'lit';
 
-import { Page, page } from '@/pages/page';
+import { Page } from '@/pages/page';
+import { element } from '@/elements/element';
 
 export const PAGE_404_TAG = 'page-404';
 
-@page(PAGE_404_TAG)
+@element(PAGE_404_TAG)
 export class Page404 extends Page {
-    render() {
+    override render() {
         return html` <h1>Page Not Found</h1> `;
     }
 }

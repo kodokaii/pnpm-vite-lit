@@ -16,7 +16,7 @@ export class RouteLink extends Element {
     @property({ type: String })
     href: string = '';
 
-    render() {
+    override render() {
         return html`
             <a href="${this.href}" @click=${this.#handleClick}>
                 <slot></slot>

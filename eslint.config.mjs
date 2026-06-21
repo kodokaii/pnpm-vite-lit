@@ -11,7 +11,7 @@ export default defineConfig([
         rules: { ...lit.configs.recommended.rules },
     },
     {
-        files: ['src/pages/page.ts'],
+        files: ['**/*'],
         rules: {
             'lit/binding-positions': 'off',
             'lit/no-invalid-html': 'off',

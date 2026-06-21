@@ -1,13 +1,16 @@
 import { html } from 'lit';
 
-import { Page, page } from '@/pages/page';
+import { Page } from '@/pages/page';
+import { element } from '@/elements/element';
 
 export const PAGE_LOGIN_TAG = 'page-login';
 
-@page(PAGE_LOGIN_TAG)
+@element(PAGE_LOGIN_TAG)
 export class PageLogin extends Page {
-    render() {
-        return html` <h1>Welcome to the Login Page</h1> `;
+    override render() {
+        console.log('Rendering login page');
+        console.log('URL:', this.url);
+        return html` <h1>Login Page</h1> `;
     }
 }
 

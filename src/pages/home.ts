@@ -1,14 +1,15 @@
-import { page, Page } from '@/pages/page';
-
 import { html } from 'lit/static-html.js';
+
+import { Page } from '@/pages/page';
+import { element } from '@/elements/element';
 
 export const PAGE_HOME_TAG = 'page-home';
 
-@page(PAGE_HOME_TAG)
+@element(PAGE_HOME_TAG)
 export class PageHome extends Page {
-    render() {
+    override render() {
         return html`
-            <h1>Welcome to the Home Page</h1>
+            <h1>Home Page</h1>
             <route-link href="/login">Go to Login</route-link>
         `;
     }

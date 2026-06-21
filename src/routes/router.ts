@@ -1,31 +1,32 @@
 import { createContext, provide } from '@lit/context';
-import { customElement, property, state } from 'lit/decorators.js';
+import { property } from 'lit/decorators.js';
 
-import { Element } from '@/elements/element';
+import { element, Element } from '@/elements/element';
 import { Page } from '@/pages/page';
-import { routes, specificRoutes } from '@/routes/routes.ts';
+import { routes } from '@/routes/routes.ts';
+import { html } from 'lit/static-html.js';
 
 export type Route = {
     path: URLPattern;
     page: typeof Page;
 };
 
-export type SpecificRoute = {
-    notFound: typeof Page;
+type RouteResult = {
+    url: URLPatternResult;
+    page: typeof Page;
 };
 
 export const routerContext = createContext<PageRouter>('router');
 
-export const ROUTER_TAG = 'page-router';
+export const PAGE_ROUTER_TAG = 'page-router';
 
-@customElement(ROUTER_TAG)
+@element(PAGE_ROUTER_TAG)
 export class PageRouter extends Element {
-    @state()
     @provide({ context: routerContext })
     router: PageRouter = this;
 
     @property({ attribute: false })
-    currentPage: typeof Page = routes[0].page;
+    routeResult: RouteResult | null = null;
 
     #updateCB = this.#update.bind(this);
 
@@ -38,33 +39,55 @@ export class PageRouter extends Element {
         window.removeEventListener('popstate', this.#updateCB);
     }
 
-    navigate(pathname: string, replace: boolean = false) {
-        const route = routes.find((route) => route.path.test({ pathname }));
-
-        if (route) {
-            this.currentPage = route.page;
-        } else {
-            this.currentPage = specificRoutes.notFound;
+    override render() {
+        if (!this.routeResult) {
+            return html``;
         }
 
-        if (replace) {
-            window.history.replaceState({}, '', pathname);
-        } else {
-            window.history.pushState({}, '', pathname);
-        }
+        const pageTag = this.routeResult.page.tag;
+        return html`<${pageTag} .url=${this.routeResult.url}></${pageTag}>`;
     }
 
-    render() {
-        return this.currentPage.tag();
+    navigate(href: string, replace: boolean = false): boolean {
+        const url = new URL(href, window.location.href);
+        return this.#navigate(url, replace);
+    }
+
+    #findRoute(url: URL): RouteResult | null {
+        for (const route of routes) {
+            const urlResult = route.path.exec(url.href);
+            if (urlResult) {
+                return { page: route.page, url: urlResult };
+            }
+        }
+        return null;
+    }
+
+    #navigate(url: URL, replace: boolean = false): boolean {
+        const routeResult = this.#findRoute(url);
+        if (!routeResult) {
+            console.warn(`[${PAGE_ROUTER_TAG}] No route found for url: ${url.href}`);
+            return false;
+        }
+
+        this.routeResult = routeResult;
+
+        if (replace) {
+            window.history.replaceState({}, '', url);
+        } else {
+            window.history.pushState({}, '', url);
+        }
+
+        return true;
     }
 
     #update() {
-        this.navigate(window.location.pathname, true);
+        this.navigate(window.location.href, true);
     }
 }
 
 declare global {
     interface HTMLElementTagNameMap {
-        [ROUTER_TAG]: PageRouter;
+        [PAGE_ROUTER_TAG]: PageRouter;
     }
 }
