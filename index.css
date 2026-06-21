@@ -1,11 +1,11 @@
 :root {
     color-scheme: light dark;
-    background-color: #ffffff;
+    background-color: #2b2a33;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
     :root {
-        background-color: #16171d;
+        background-color: #f9f9fb;
     }
 }
 
@@ -14,11 +14,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-width: 320px;
+    min-width: 100svw;
     min-height: 100svh;
     font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow: hidden;
 }
