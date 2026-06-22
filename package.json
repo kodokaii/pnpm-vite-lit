@@ -12,6 +12,7 @@
         "format": "prettier --write .",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
+        "lint:tsc": "tsc --noEmit",
         "prepare": "husky"
     },
     "dependencies": {
