@@ -26,5 +26,5 @@
             "~/*": ["./*"]
         }
     },
-    "include": ["src"]
+    "include": ["src", "index.ts", "vite.config.ts", "vitess.config.ts", "vitest.setup.ts"]
 }
